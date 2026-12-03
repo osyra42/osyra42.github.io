@@ -3,8 +3,10 @@
 **Coffee Byte Dev is the personal site of osyra42 - a one-person operation spanning game development, creative writing, 3D art, AI tinkering, and a Minecraft server.** No team, no studio, just me and about twelve years of teaching myself things. Congratulations, chat. This is year two of Coffee Byte Dev.
 
 ---
+> ⚠️ Links break often.
 > Are you looking for these?
-[Contact Me](#contact-me)
+[Contact Me](#contact-me) 🗑️
+[Operation Kaleidoscope](?document=operation_kaleidoscope/index)
 
 ---
 
@@ -35,18 +37,17 @@ If something here was worth your time and you think I deserver to get paid, then
 ---
 
 # 📬 Contact Me
-
-| LINK as URI | LINK as URL |
-|-------------|-------------|
-| [Discord](discord:discordapp.com/users/163839418623459330) | https://discordapp.com/users/163839418623459330 |
-| [YouTube](https://www.youtube.com/@osyra42) | https://www.youtube.com/@osyra42 |
-| [Twitch](https://twitch.tv/osyra42) | https://twitch.tv/osyra42 |
-| [Spotify](spotify:user:31bpj74ptpoth4lyc2aki7ikrt7i) | https://open.spotify.com/user/31bpj74ptpoth4lyc2aki7ikrt7i |
-| [Email](mailto:CoffeeByteDev@proton.me) | [CoffeeByteDev@proton.me](#) |
-| [itch.io](https://osyra42.itch.io) | https://osyra42.itch.io |
+> In order of most activity.
+| Platform | Link |
+|---|---|
+| Discord | [https://discord.gg/FcvVJK7YmG](https://discord.gg/FcvVJK7YmG) |
+| YouTube | [https://www.youtube.com/@osyra42](https://www.youtube.com/@osyra42) |
+| Twitch | [https://twitch.tv/osyra42](https://twitch.tv/osyra42) |
+| Email | [🔗CoffeeByteDev@proton.me](mailto:CoffeeByteDev@proton.me) |
+| itch.io | [https://osyra42.itch.io](https://osyra42.itch.io) |
 
 ---
 
 > 📦 **Content Notice**
 >
-> Content is not guaranteed. It may go income as necessary. This will follow my interests then the interests of the community. If there's something here you want to keep, every page has a "Save as PDF" button. Grab a copy while it's up.
+> Documents are not guaranteed. Contents is available with the flow of my interest and the community. If there's something here you want to keep, every page has a "Save as PDF" button. Grab a copy while it's up.

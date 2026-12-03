@@ -1,0 +1,20 @@
+# 🪞 Operation Kaleidoscope
+::toc::
+*A Sci-Fi story.*
+*Written in 2026*
+
+---
+
+Kaleidoscope is a paramilitary organization that hunts the things that go bump in the night - skinwalkers, eldritch horrors, and anomalous entities that slip through the cracks of reality. A mostly hidden agency working with the government to keep civilians safe, they are fast, efficient, and elusive. It's enough to keep the conspiracy theorists crazy.
+
+Osyra Renaya is the owner and commander of Kaleidoscope. She is a Chimeran herself - and the sole survivor of the Chimera-9 program's first round. She knows the evils of this world all too well, because she was made by them. Bred to be a weapon. Abused into compliance. Forced to hunt.
+
+## Special Content
+- [Kaleidoscope Pattern](documents/operation_kaleidoscope/kaleidoscope_pattern.html)
+- [KOMS Layout](documents/operation_kaleidoscope/koms.html)
+- [See the Notes](?document=operation_kaleidoscope/kaleidoscope_notes)
+
+> The story is being written in a fan fiction type of format.
+# Chapters
+### [Chapter 00](?document=operation_kaleidoscope/ch00)
+### [Chapter 01](?document=operation_kaleidoscope/ch01)
