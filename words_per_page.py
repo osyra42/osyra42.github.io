@@ -91,6 +91,18 @@ def pause() -> None:
         print()
 
 
+def print_totals(total_words: int, doc_count: int) -> None:
+    """Print the grand total of words and reading time."""
+    total_mins = read_minutes(total_words)
+    print(rule("="))
+    print(
+        f"{C.CYAN}TOTAL{C.OFF}  "
+        f"{C.BOLD}{total_words:,}{C.OFF} words across "
+        f"{C.BOLD}{doc_count}{C.OFF} documents "
+        f"{C.DIM}(~{total_mins:,} min read){C.OFF}"
+    )
+
+
 # ============================================================================
 # CSV helpers
 # ============================================================================
@@ -323,8 +335,11 @@ def mode_full(ids: list[str], sidebar: dict) -> int:
     print(rule("="))
 
     drifted = 0
+    total_words = 0
+
     for doc_id in ids:
         s = doc_status(doc_id, sidebar)
+        total_words += s["words"]
         dirty = bool(s["deltas"])
 
         if dirty:
@@ -352,6 +367,8 @@ def mode_full(ids: list[str], sidebar: dict) -> int:
         print(f"{C.GREEN}all {len(ids)} documents match the CSV{C.OFF}")
     else:
         print(f"{C.ORANGE}{drifted} of {len(ids)} documents drifted{C.OFF}")
+    
+    print_totals(total_words, len(ids))
     print(rule("="))
     return 0
 
@@ -361,9 +378,11 @@ def mode_drift(ids: list[str], sidebar: dict) -> int:
     missing = sorted(set(ids) - set(sidebar.keys()))
     extra = sorted(set(sidebar.keys()) - set(ids))
     drift_count = 0
+    total_words = 0
 
     for doc_id in ids:
         s = doc_status(doc_id, sidebar)
+        total_words += s["words"]
         if not s["entry"]:
             continue
         if s["deltas"]:
@@ -389,6 +408,8 @@ def mode_drift(ids: list[str], sidebar: dict) -> int:
             f"{C.ORANGE}{drift_count} drifted, "
             f"{len(missing)} missing, {len(extra)} orphaned{C.OFF}"
         )
+    
+    print_totals(total_words, len(ids))
     print(rule("="))
     return 0
 
@@ -396,9 +417,14 @@ def mode_drift(ids: list[str], sidebar: dict) -> int:
 def mode_all(ids: list[str], sidebar: dict) -> int:
     """Print one CSV row per document. Machine-readable."""
     print("category,icon,title,href,date,words")
+    total_words = 0
     for doc_id in ids:
         s = doc_status(doc_id, sidebar)
+        total_words += s["words"]
         print(s["line"])
+        
+    print(rule(), file=sys.stderr)
+    print_totals(total_words, len(ids))
     return 0
 
 
@@ -423,6 +449,8 @@ def mode_build(ids: list[str], sidebar: dict) -> int:
         "category", "icon", "title", "href", "date", "words",
     ])]
 
+    total_words = 0
+
     for row in rows:
         href = row.get("href", "")
         doc_id = doc_id_from_href(href)
@@ -445,6 +473,7 @@ def mode_build(ids: list[str], sidebar: dict) -> int:
             continue
 
         s = doc_status(doc_id, sidebar)
+        total_words += s["words"]
         lines.append(csv_row([
             category,
             s["icon"],
@@ -461,6 +490,7 @@ def mode_build(ids: list[str], sidebar: dict) -> int:
     print(f"{C.CYAN}REBUILT CSV{C.OFF}  {C.DIM}(paste over {SITE_NAVIGATION_CSV.name}){C.OFF}")
     print(rule("="))
     print(block)
+    print_totals(total_words, len(ids))
     print(rule("="))
     return 0
 
