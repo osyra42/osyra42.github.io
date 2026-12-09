@@ -613,6 +613,255 @@ const Brewdown = (function () {
         if (html) toc.outerHTML = html;
     }
 
+        // ------------------------------------------------------------------------
+    // Brewdown Audio Integration
+    // ------------------------------------------------------------------------
+
+    let audioCtx = null;
+    let audioQueue = [];
+    let activeAudioSource = null;
+    let isGeneratingAudio = false;
+    let abortAudioGeneration = false;
+    let kokoroTts = null;
+
+    async function loadKokoroModule() {
+        if (!kokoroTts) {
+            try {
+                const module = await import("https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm");
+                kokoroTts = await module.KokoroTTS.from_pretrained(
+                    "onnx-community/Kokoro-82M-v1.0-ONNX",
+                    { dtype: "fp32", device: "webgpu" }
+                );
+            } catch (err) {
+                console.error("Failed to load Kokoro:", err);
+                throw new Error("Could not load TTS model.");
+            }
+        }
+        return kokoroTts;
+    }
+
+        function initAudioPlayer() {
+        // Create UI
+        const playerUI = document.createElement('div');
+        playerUI.id = 'brewdown-audio-player';
+        // Hidden by default
+        playerUI.style.cssText = `
+            position: fixed; bottom: 20px; right: 20px; 
+            background: #222; color: #fff; padding: 12px 20px; 
+            border-radius: 8px; display: none; align-items: center; gap: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5); z-index: 9999;
+            font-family: sans-serif; font-size: 14px;
+            border: 1px solid #444;
+        `;
+
+        const statusContainer = document.createElement('div');
+        statusContainer.style.cssText = `display: flex; align-items: center; gap: 8px;`;
+
+        const pulseDot = document.createElement('div');
+        pulseDot.style.cssText = `
+            width: 10px; height: 10px; border-radius: 50%; background: #555;
+            transition: background 0.3s ease;
+        `;
+
+        const statusText = document.createElement('span');
+        statusText.textContent = "Ready to Read";
+        statusText.style.cssText = `font-weight: bold; color: #eee;`;
+
+        statusContainer.appendChild(pulseDot);
+        statusContainer.appendChild(statusText);
+
+        const stopBtn = document.createElement('button');
+        stopBtn.textContent = "⏹ Stop Audio";
+        stopBtn.style.cssText = `
+            background: #ff4d4d; color: white; border: none; 
+            padding: 8px 16px; border-radius: 4px; cursor: pointer;
+            font-weight: bold; transition: background 0.2s;
+        `;
+        stopBtn.onmouseenter = () => stopBtn.style.background = '#ff3333';
+        stopBtn.onmouseleave = () => stopBtn.style.background = '#ff4d4d';
+
+        playerUI.appendChild(statusContainer);
+        playerUI.appendChild(stopBtn);
+        document.body.appendChild(playerUI);
+
+        // Context Menu
+        const contextMenu = document.createElement('div');
+        contextMenu.id = 'brewdown-context-menu';
+        contextMenu.style.cssText = `
+            position: absolute; display: none; background: #fff;
+            border: 1px solid #ccc; box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+            border-radius: 4px; z-index: 10000; padding: 4px 0;
+            font-family: sans-serif; font-size: 14px;
+        `;
+
+        const readBtn = document.createElement('div');
+        readBtn.textContent = "🔊 Read Selected Text";
+        readBtn.style.cssText = `padding: 8px 16px; cursor: pointer; color: #333; font-weight: bold;`;
+        readBtn.onmouseenter = () => readBtn.style.background = '#f0f0f0';
+        readBtn.onmouseleave = () => readBtn.style.background = 'transparent';
+
+        contextMenu.appendChild(readBtn);
+        document.body.appendChild(contextMenu);
+
+        // Helper to update UI state
+        function setStatus(text, color) {
+            statusText.textContent = text;
+            pulseDot.style.background = color;
+            if (color !== '#555') {
+                pulseDot.style.animation = 'pulse 1.5s infinite';
+            } else {
+                pulseDot.style.animation = 'none';
+            }
+        }
+
+        // Helper to hide the player automatically
+        function hidePlayerWhenDone() {
+            setTimeout(() => {
+                if (!isGeneratingAudio && !activeAudioSource) {
+                    playerUI.style.display = 'none';
+                }
+            }, 3000);
+        }
+
+        // Close menu on normal click
+        document.addEventListener('click', () => contextMenu.style.display = 'none');
+
+        // Handle Right Click
+        document.addEventListener('contextmenu', (e) => {
+            const selection = window.getSelection().toString().trim();
+            if (selection) {
+                e.preventDefault();
+                contextMenu.style.left = `${e.pageX}px`;
+                contextMenu.style.top = `${e.pageY}px`;
+                contextMenu.style.display = 'block';
+            } else {
+                contextMenu.style.display = 'none';
+            }
+        });
+
+        // Handle Read Click (Using mousedown to prevent document click from hiding it first)
+        readBtn.addEventListener('mousedown', (e) => {
+            e.preventDefault(); // Stop the click from bubbling to document
+            e.stopPropagation();
+            
+            const selection = window.getSelection().toString().trim();
+            if (!selection) return;
+
+            contextMenu.style.display = 'none';
+            
+            // SHOW THE PLAYER BAR
+            playerUI.style.display = 'flex'; 
+            setStatus("Added to queue...", "#ffaa00");
+
+            const sentences = selection.match(/[^.!?]+[.!?]+/g) || [selection];
+            audioQueue.push(...sentences);
+
+            if (!isGeneratingAudio) {
+                processAudioQueue(setStatus, hidePlayerWhenDone);
+            }
+        });
+
+        // Handle Stop Click
+        stopBtn.addEventListener('click', () => {
+            if (activeAudioSource) {
+                activeAudioSource.onended = null;
+                activeAudioSource.stop();
+                activeAudioSource = null;
+            }
+            audioQueue = [];
+            abortAudioGeneration = true;
+            setStatus("Stopped by user.", "#ff4d4d");
+            hidePlayerWhenDone();
+        });
+        
+        // Inject simple pulse animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes pulse {
+                0% { box-shadow: 0 0 0 0 rgba(255, 170, 0, 0.7); }
+                70% { box-shadow: 0 0 0 6px rgba(255, 170, 0, 0); }
+                100% { box-shadow: 0 0 0 0 rgba(255, 170, 0, 0); }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    async function processAudioQueue(setStatus, onComplete) {
+        try {
+            setStatus("Loading Model (WebGPU)...", "#ffaa00");
+            const tts = await loadKokoroModule();
+            
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            isGeneratingAudio = true;
+            abortAudioGeneration = false;
+            setStatus("Model Ready. Generating...", "#ffaa00");
+
+            const bufferQueue = [];
+            let isPlaying = false;
+            let currentSentenceIndex = 0;
+            const totalSentences = audioQueue.length;
+
+            async function playNext() {
+                if (bufferQueue.length === 0) {
+                    if (audioQueue.length === 0 && !isGeneratingAudio) {
+                        setStatus("Finished.", "#00ff00");
+                        isPlaying = false;
+                        if (onComplete) onComplete(); // Trigger hide sequence
+                    }
+                    return;
+                }
+
+                isPlaying = true;
+                const buffer = bufferQueue.shift();
+                activeAudioSource = audioCtx.createBufferSource();
+                activeAudioSource.buffer = buffer;
+                activeAudioSource.connect(audioCtx.destination);
+                
+                activeAudioSource.onended = () => playNext();
+                activeAudioSource.start(0);
+                setStatus("Speaking...", "#00ff00");
+            }
+
+            while (audioQueue.length > 0 && !abortAudioGeneration) {
+                const sentence = audioQueue.shift();
+                if (!sentence.trim()) continue;
+
+                currentSentenceIndex++;
+                setStatus(`Generating audio: ${currentSentenceIndex} of ${totalSentences}...`, "#ffaa00");
+
+                try {
+                    const audio = await tts.generate(sentence, { voice: "af_heart" });
+                    if (abortAudioGeneration) break;
+                    
+                    const arrayBuffer = await audio.toBlob().arrayBuffer();
+                    const buffer = await audioCtx.decodeAudioData(arrayBuffer);
+                    
+                    bufferQueue.push(buffer);
+                    if (!isPlaying) playNext();
+                    
+                } catch (err) {
+                    console.error("Audio generation error:", err);
+                }
+            }
+            isGeneratingAudio = false;
+            
+            if (bufferQueue.length === 0 && !isPlaying) {
+                setStatus("Finished.", "#00ff00");
+                if (onComplete) onComplete();
+            }
+
+        } catch (err) {
+            setStatus("Error loading TTS Model.", "#ff4d4d");
+            console.error(err);
+            if (onComplete) onComplete();
+        }
+    }
+    // Initialize the audio player immediately when the script loads
+    initAudioPlayer();
+
     function processAll() {
         const root = document.querySelector('main');
         if (!root) return;
