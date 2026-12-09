@@ -20,7 +20,7 @@ Highlight any text in the document and Right-Click to have it read out loud.
 # 🔨 Major projects I'm working on. 
 
 ### 📖 Operation Kaleidoscope
-This is the main writing project right now. It is a sci-fi series, and it follows Osyra throughout the Chimera incident and into the Kaleidoscope Series of mini-stories. Look here --> [Operation Kaleidoscope](?document=books/operation_kaleidoscope)
+This is the main writing project right now. It is a sci-fi series, and it follows Osyra throughout the Chimera incident and into the Kaleidoscope Series of mini-stories. Look here --> [Operation Kaleidoscope](?document=operation_kaleidoscope/index)
 
 ### 🤖 Vanity Bot
 Vanity is a Discord bot that is learning to play Minecraft autonomously. If you're interested in this project, you can join the Minecraft server. Occasionally I'll have her up and running. Otherwise you can read about her development notes here. --> [Vanity Bot](?document=tools/vanity)
