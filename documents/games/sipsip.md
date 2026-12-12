@@ -8,7 +8,12 @@ A little party card game for the table. Pick some decks, draw a card, and either
 
 Sip Sip runs right in your browser - nothing to install, nothing to sign up for.
 
-**[🧋 Open Sip Sip](sipsip/index.html)**
+╔═══════════════════════════════════╗
+║                                   ║
+║         🎮 **[🧋 Open Sip Sip](sipsip/index.html)**           ║
+║                                   ║
+╚═══════════════════════════════════╝
+
 
 ## 🃏 How It Works
 
