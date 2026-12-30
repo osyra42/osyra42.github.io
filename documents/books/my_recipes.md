@@ -11,9 +11,9 @@
 - [Chicken Marsala](?document=recipes/chicken_marsala) — **45 min**
 - [Baked Chicken Legs](?document=recipes/baked_chicken_legs) — **45 min**
 - [Chicken Noodle Soup](?document=recipes/chicken_noodle_soup) — **3 hrs 40 min**
-- [Chicken Pot Pie](?document=recipes/chicken_pot_pie) — **6 hrs 5 min**
+- [Crockpot Chicken Pot Pie](?document=recipes/chicken_pot_pie) — **6 hrs 5 min**
 - [Slow Cook Chicken Breast](?document=recipes/slow_cook_chicken_breast) — **6 hrs 10 min**
-- [Creamy Chicken Chili](?document=recipes/creamy_chicken_chili) — **6–7 hrs 15 min**
+- [Crockpot Creamy Chicken Chili](?document=recipes/creamy_chicken_chili) — **6–7 hrs 15 min**
 
 ## 🐖 Pork
 - [Rib Dry Rub](?document=recipes/rib_dry_rub) — **5 min**
@@ -30,6 +30,7 @@
 - [Taco Meat](?document=recipes/taco_meat) — **15 min**
 - [Beef and Broccoli](?document=recipes/beef_and_broccoli) — **30 min**
 - [Beef Burritos](?document=recipes/beef_burrito) — **35 min**
+- ✨[Ground Beef Chili](?document=recipes/ground_beef_chili) - **35 min**
 - [Stuffed Peppers](?document=recipes/stuffed_peppers) — **50 min**
 - [Meatloaf](?document=recipes/meatloaf) — **1 hr 20 min**
 
