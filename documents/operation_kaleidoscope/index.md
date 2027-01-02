@@ -18,7 +18,7 @@ Osyra Renaya is the owner and commander of Kaleidoscope. She is a Chimeran herse
 # Chapters
 | Chapter | Words | Status |
 |---|---|---|
-| [Chapter 01](?document=operation_kaleidoscope/ch01) - Early Years     | 4486 | GOOD |
-| [Chapter 02](?document=operation_kaleidoscope/ch02) - Documentation   | 3303 | GOOD |
-| [Chapter 03](?document=operation_kaleidoscope/ch03) - Aurora Pulse    |   38 | WAIT |
-| [Chapter 04](?document=operation_kaleidoscope/ch04) - ???             |   38 | STOP |
+| [Chapter 01](?document=operation_kaleidoscope/ch01) - Early Years     | 4718 | GOOD |
+| [Chapter 02](?document=operation_kaleidoscope/ch02) - Documentation   | 3972 | GOOD |
+| [Chapter 03](?document=operation_kaleidoscope/ch03) - Aurora Pulse    |  297 | WAIT |
+| [Chapter 04](?document=operation_kaleidoscope/ch04) - ???             |    4 | STOP |
