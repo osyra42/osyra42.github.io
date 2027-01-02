@@ -10,9 +10,7 @@ Kaleidoscope is a paramilitary organization that hunts the things that go bump i
 Osyra Renaya is the owner and commander of Kaleidoscope. She is a Chimeran herself and the sole survivor of the Chimera-9 program's first round. She knows the evils of this world all too well, because she was made by them. Created to be a weapon. Abused into compliance. Forced to hunt.
 
 ## Special Content
-- [Kaleidoscope Pattern](documents/operation_kaleidoscope/kaleidoscope_pattern.html) DEPRECATED
-- [KOMS Layout](documents/operation_kaleidoscope/koms.html) DEPRECATED
-- [See the Notes](?document=operation_kaleidoscope/kaleidoscope_notes)
+- [See the Notes](?document=operation_kaleidoscope/ok_notes)
 
 > The story is being written in a fan fiction type of format.
 # Chapters
